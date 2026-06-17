@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Auto Drawer — turn any image into clean vector strokes and watch a cursor draw it back, line by line. Record it as a vertical video. Free web app + PC version." />
+<meta name="theme-color" content="#7330db" />
+<meta property="og:title" content="Auto Drawer — Watch your image draw itself" />
+<meta property="og:description" content="Turn any image into strokes and watch it draw itself. Free in your browser, plus a PC version that draws with your real mouse." />
+<meta property="og:image" content="cover.png" />
+<title>Auto Drawer — Watch your image draw itself</title>
+<style>
+  :root{
+    --violet:#7330db; --violet2:#8b5cf6; --deep:#5b21b6;
+    --ink:#1e1b2e; --muted:#6b6480; --line:#e9e4f5; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    color:var(--ink); background:#faf8ff; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.3px}
+  .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--violet2),var(--deep));
+    display:grid;place-items:center;box-shadow:0 4px 12px rgba(115,48,219,.35)}
+  .logo svg{fill:#fff}
+  .nav .links{display:flex;gap:8px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;
+    padding:10px 16px;border-radius:12px;border:1px solid transparent;transition:.15s;cursor:pointer}
+  .btn.primary{background:var(--violet);color:#fff;box-shadow:0 6px 18px rgba(115,48,219,.3)}
+  .btn.primary:hover{background:#6326c4;transform:translateY(-1px)}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{background:#f4f0fd}
+  .btn.small{padding:7px 12px;font-size:13px}
+
+  /* hero */
+  .hero{background:radial-gradient(1000px 500px at 80% -10%,rgba(139,92,246,.25),transparent),
+    linear-gradient(180deg,#fff, #faf8ff)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
+    padding:64px 22px 56px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#f1ebff;color:var(--violet);
+    font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:46px;line-height:1.08;letter-spacing:-1px;font-weight:800}
+  h1 .grad{background:linear-gradient(120deg,var(--violet),var(--violet2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:18px;color:var(--muted);margin:18px 0 8px;max-width:520px}
+  .jp{font-size:14px;color:#9a93ad;margin-bottom:26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-art{position:relative}
+  .hero-art img{width:100%;border-radius:22px;box-shadow:0 30px 60px -20px rgba(91,33,182,.45);
+    border:1px solid var(--line)}
+
+  /* sections */
+  section{padding:64px 0}
+  .eyebrow{color:var(--violet);font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+  h2{font-size:32px;letter-spacing:-.6px;margin:8px 0 6px;font-weight:800}
+  .sub{color:var(--muted);max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;
+    transition:.15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(91,33,182,.35)}
+  .ic{width:42px;height:42px;border-radius:12px;background:#f1ebff;display:grid;place-items:center;
+    font-size:20px;margin-bottom:14px}
+  .card h3{font-size:17px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:14.5px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;
+    width:30px;height:30px;border-radius:9px;background:var(--violet);color:#fff;font-weight:800;
+    display:grid;place-items:center;font-size:14px;box-shadow:0 6px 14px rgba(115,48,219,.35)}
+  .step h4{margin:10px 0 4px;font-size:15.5px}
+  .step p{color:var(--muted);font-size:14px}
+
+  /* PC band */
+  .band{background:linear-gradient(135deg,var(--deep),var(--violet));color:#fff;border-radius:26px;
+    padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;
+    box-shadow:0 30px 60px -25px rgba(91,33,182,.6)}
+  .band h2{color:#fff}
+  .band p{color:#e9e2ff;max-width:520px}
+  .band .tag{display:inline-block;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;
+    font-size:12.5px;font-weight:700;margin-bottom:14px}
+  .band .btn.primary{background:#fff;color:var(--deep)}
+  .band .btn.primary:hover{background:#f3eefe}
+  .band .note{font-size:13px;color:#cdbdf5;margin-top:14px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+
+  @media(max-width:820px){
+    .hero .wrap{grid-template-columns:1fr;padding:44px 22px}
+    .hero-art{order:-1}
+    h1{font-size:36px}
+    .grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .band{grid-template-columns:1fr;padding:30px}
+    .nav .links .ghost{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- replace this if your itch URL changes -->
+<script>window.ITCH="https://nosense-3d.itch.io/auto-image-drawer-watch-your-image-draw-itself";</script>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 3 L20 10 L12.5 12.5 L10 20 Z"/></svg></span>
+      Auto Drawer
+    </div>
+    <div class="links">
+      <a class="btn ghost small" href="#features">Features</a>
+      <a class="btn primary small" id="play-top" target="_blank" rel="noopener">▶ Open web app</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill">✦ Free · runs in your browser</span>
+      <h1>Watch your image <span class="grad">draw itself.</span></h1>
+      <p class="lead">Drop in any picture. Auto Drawer turns it into clean vector strokes and a cursor sketches it back, line by line — perfect to record as a vertical video.</p>
+      <p class="jp">画像を読み込むと、カーソルが自動で一筆ずつ描き直します。</p>
+      <div class="cta">
+        <a class="btn primary" id="play-hero" target="_blank" rel="noopener">▶ Open the Web App</a>
+        <a class="btn ghost" id="dl-hero" target="_blank" rel="noopener">⬇ Get the PC version</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="cover.png" alt="Auto Drawer preview" />
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow">What it does</span>
+    <h2>A tiny studio for line-art animations</h2>
+    <p class="sub">Everything happens locally in your browser — no upload, no account, nothing leaves your device.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🖼️</div><h3>Image → strokes</h3><p>Edge-traces any PNG / JPG into continuous vector lines you can watch being drawn.</p></div>
+      <div class="card"><div class="ic">🖋️</div><h3>3 drawing styles</h3><p>Contours, expressive Sketch, and Stipple (dotwork) — adjust detail, speed and scale.</p></div>
+      <div class="card"><div class="ic">📱</div><h3>9:16 · 1:1 · 16:9</h3><p>Pick a vertical format made for TikTok / Reels, square, or wide.</p></div>
+      <div class="card"><div class="ic">🎬</div><h3>Recording Stage</h3><p>A clean full-screen mode that exports a WebM video of the drawing, ready for socials.</p></div>
+      <div class="card"><div class="ic">🖼️</div><h3>PNG export</h3><p>Save the finished artwork as a high-quality PNG image.</p></div>
+      <div class="card"><div class="ic">🌍</div><h3>English · 日本語</h3><p>Full interface in both English and Japanese, switchable in one click.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>From photo to animation in seconds</h2>
+    <div class="steps">
+      <div class="step"><h4>Load</h4><p>Drag &amp; drop a PNG or JPG.</p></div>
+      <div class="step"><h4>Tune</h4><p>Style, speed, detail, format.</p></div>
+      <div class="step"><h4>Draw</h4><p>Hit play and watch it trace.</p></div>
+      <div class="step"><h4>Record</h4><p>Export a clean WebM or PNG.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PC BAND -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <span class="tag">PC version · real mouse</span>
+        <h2>Make it draw on your real desktop</h2>
+        <p>The web app draws inside its own canvas. The <strong>PC app</strong> goes further: it moves your <strong>real mouse</strong> to draw directly into Paint, Krita or Photoshop — pick a screen area, set speed, and let it sketch. Safety stop with ESC.</p>
+        <p class="note">Windows · one-click download · secure checkout on itch.io</p>
+      </div>
+      <div style="text-align:center">
+        <a class="btn primary" id="dl-band" target="_blank" rel="noopener" style="font-size:16px;padding:14px 22px">⬇ Download the PC app</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Auto Drawer · Line Tracer &amp; Drawing Simulator</div>
+    <div><a id="itch-foot" target="_blank" rel="noopener" style="color:var(--violet);font-weight:700">View on itch.io ↗</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var u = window.ITCH;
+  ['play-top','play-hero','dl-hero','dl-band','itch-foot'].forEach(function(id){
+    var el = document.getElementById(id); if(el) el.href = u;
+  });
+</script>
+</body>
+</html>
